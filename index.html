@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Worlio - Terms of Service</title>
+  <link rel="icon" href="logo.jpg" type="image/jpg" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #f8f9fa;
+      color: #212529;
+    }
+    header {
+      background-color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    header img {
+      height: 50px;
+    }
+    .language-toggle {
+      font-size: 1rem;
+      background: #007bff;
+      color: #fff;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    main {
+      max-width: 900px;
+      margin: 2rem auto;
+      background: #fff;
+      padding: 2rem;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 2rem;
+      color: #007bff;
+    }
+    section {
+      margin-bottom: 1.5rem;
+    }
+    section h2 {
+      color: #343a40;
+    }
+    footer {
+      text-align: center;
+      padding: 1rem;
+      margin-top: 2rem;
+      font-size: 0.9rem;
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <img src="logo.jpg" alt="Worlio Logo">
+    <button class="language-toggle" onclick="toggleLanguage()">
+      🌍 Change Language
+    </button>
+  </header>
+
+  <main id="content"></main>
+
+  <footer>
+    © Worlio, 2025 - Contact: mohamedaitayad79@gmail.com
+  </footer>
+
+  <script>
+    const terms = {
+      en: `
+        <h1>Terms of Service</h1>
+        <section>
+          <h2>1. Acceptance of Terms</h2>
+          <p>By using Worlio, you agree to these terms. If you do not agree, do not use the service.</p>
+        </section>
+        <section>
+          <h2>2. Services</h2>
+          <p>Worlio connects customers with service providers based on their location and preferences.</p>
+        </section>
+        <section>
+          <h2>3. User Responsibilities</h2>
+          <p>You are responsible for your account, content, and activity within the app.</p>
+        </section>
+        <section>
+          <h2>4. Payments and Refunds</h2>
+          <p>Payment terms will apply to service bookings. Refunds depend on the provider's policy.</p>
+        </section>
+        <section>
+          <h2>5. Modifications</h2>
+          <p>We reserve the right to modify or discontinue the service at any time with notice.</p>
+        </section>
+        <section>
+          <h2>6. Termination</h2>
+          <p>We may suspend or terminate your account if you violate these terms.</p>
+        </section>
+        <section>
+          <h2>7. Contact</h2>
+          <p>Contact us at <a href="mailto:mohamedaitayad79@gmail.com">mohamedaitayad79@gmail.com</a> for support or inquiries.</p>
+        </section>
+      `,
+      ar: `
+        <h1>شروط الخدمة</h1>
+        <section>
+          <h2>1. قبول الشروط</h2>
+          <p>باستخدامك لـ Worlio، فإنك توافق على هذه الشروط. إذا لم توافق، فلا تستخدم الخدمة.</p>
+        </section>
+        <section>
+          <h2>2. الخدمات</h2>
+          <p>يربط Worlio العملاء بمقدمي الخدمات بناءً على الموقع والتفضيلات.</p>
+        </section>
+        <section>
+          <h2>3. مسؤوليات المستخدم</h2>
+          <p>أنت مسؤول عن حسابك ومحتواك وأنشطتك داخل التطبيق.</p>
+        </section>
+        <section>
+          <h2>4. المدفوعات والاسترداد</h2>
+          <p>تنطبق شروط الدفع على حجوزات الخدمات. يخضع الاسترداد لسياسة المزود.</p>
+        </section>
+        <section>
+          <h2>5. التعديلات</h2>
+          <p>نحتفظ بالحق في تعديل أو إيقاف الخدمة في أي وقت مع إشعار.</p>
+        </section>
+        <section>
+          <h2>6. الإنهاء</h2>
+          <p>يجوز لنا تعليق أو إنهاء حسابك إذا انتهكت هذه الشروط.</p>
+        </section>
+        <section>
+          <h2>7. التواصل</h2>
+          <p>للدعم أو الاستفسارات، تواصل معنا على <a href="mailto:mohamedaitayad79@gmail.com">mohamedaitayad79@gmail.com</a>.</p>
+        </section>
+      `
+    };
+
+    let currentLang = navigator.language.startsWith("ar") ? "ar" : "en";
+
+    function renderTerms() {
+      document.getElementById("content").innerHTML = terms[currentLang];
+      document.documentElement.lang = currentLang;
+      document.body.dir = currentLang === "ar" ? "rtl" : "ltr";
+    }
+
+    function toggleLanguage() {
+      currentLang = currentLang === "en" ? "ar" : "en";
+      renderTerms();
+    }
+
+    renderTerms();
+  </script>
+</body>
+</html>
